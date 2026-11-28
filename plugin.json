@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fuze-crm",
+  "version": "1.0.0",
+  "description": "Manage companies, contacts, deals, tasks, notes and follow-ups in a private Fuze CRM workspace through MCP.",
+  "author": {
+    "name": "ChaosLab Ltd",
+    "email": "hello@withfuze.com",
+    "url": "https://withfuze.com"
+  },
+  "homepage": "https://crm.withfuze.com/for-agents",
+  "repository": "https://github.com/ChaosLabLtd/fuze-crm-agent-kit",
+  "keywords": ["crm", "customer-relationships", "sales-pipeline", "contacts", "deals", "follow-up", "mcp", "agent-skills"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Fuze CRM",
+        "shortDescription": "Manage customer relationships and sales follow-ups.",
+        "longDescription": "Read and update a private Fuze CRM workspace. Find companies and contacts, track deals, create tasks and notes, build dashboards and set up record-triggered follow-up workflows. Connect through OAuth and approve access before use.",
+        "developerName": "ChaosLab Ltd",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://crm.withfuze.com/for-agents",
+        "privacyPolicyURL": "https://crm.withfuze.com/privacy",
+        "termsOfServiceURL": "https://crm.withfuze.com/terms",
+        "defaultPrompt": [
+          "Use Fuze CRM to find my open deals and summarize their stages.",
+          "Add the company and contact I describe to Fuze CRM.",
+          "Help me create a follow-up task for a deal in Fuze CRM."
+        ],
+        "brandColor": "#FF5200",
+        "composerIcon": "./assets/fuze.png",
+        "logo": "./assets/fuze.png"
+      }
+    }
+  }
+}
