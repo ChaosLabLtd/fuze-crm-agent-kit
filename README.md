@@ -6,18 +6,19 @@ Official agent skill and remote MCP plugin for [Fuze CRM](https://crm.withfuze.c
 
 ## Get started
 
-- [Connect to Claude, ChatGPT or another MCP client](https://crm.withfuze.com/for-agents). Remote MCP address: `https://crm.withfuze.com/mcp`; Streamable HTTP with OAuth 2.1. Review and approve authorization in your client. A new connection creates its own workspace.
-- [Try the live browser demo](https://crm.withfuze.com/demo) if you don't have an MCP client. An explicit click starts a real, temporary workspace without an email address or card.
+- [Try a free live browser demo](https://crm.withfuze.com/demo). An explicit click starts or resumes a real, temporary workspace without email, a card or an MCP connector. Save a fictional company and confirm it appears in the CRM.
+- [Direct HTTP signup](https://crm.withfuze.com/for-agents#api) lets an HTTPS-capable agent create a real trial without OAuth when the user asks. Keep credentials in protected storage.
+- [Connect to Claude, ChatGPT or another MCP client](https://crm.withfuze.com/for-agents#connect) when you want ongoing AI access. Remote MCP address: `https://crm.withfuze.com/mcp`; Streamable HTTP with OAuth 2.1. Review and approve authorization yourself. A new connection creates its own separate workspace, not a connection to the trial.
 - Install the open Agent Skill in a supported client using the [Skills CLI](https://skills.sh/docs):
 
   ```sh
   npx skills add ChaosLabLtd/fuze-crm-agent-kit --skill fuze-crm
   ```
 
-  Or inspect and copy [`skills/fuze-crm/SKILL.md`](skills/fuze-crm/SKILL.md) into your client's skills directory. A skill provides usage guidance; the separate MCP connection and authorization are still needed to access records.
+  Or inspect and copy [`skills/fuze-crm/SKILL.md`](skills/fuze-crm/SKILL.md) into your client's skills directory. The skill documents both immediate trial routes and the separately authorized MCP connection.
 - Plugin-capable clients that support [Agent Plugins](https://agent-plugins.org) can load this repository's `plugin.json`, `mcp.json` and skill. Review the package and authorize the remote connection. Public marketplace availability depends on each marketplace's review; it is not required for manual setup.
 
-After connecting, ask: **Use Fuze CRM to read my workspace and help me track my first company and deal.** Use fictional data for a trial.
+To try it, ask: **Help me try Fuze CRM with fictional data. Reuse my existing workspace if I have one. Otherwise, start a free trial using your browser or HTTP tools. Show me a saved company.** To keep the same trial records, request ownership before expiry.
 
 ## What is included
 
