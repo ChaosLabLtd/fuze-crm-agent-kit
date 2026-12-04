@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fuze-crm",
-  "version": "1.0.0",
-  "description": "Manage companies, contacts, deals, tasks, notes and follow-ups in a private Fuze CRM workspace through MCP.",
+  "version": "1.1.0",
+  "description": "Manage companies, contacts, deals, tasks, notes and follow-ups in a private Fuze CRM workspace. Try a free browser or REST trial, or connect through MCP with your approval.",
   "author": {
     "name": "ChaosLab Ltd",
     "email": "hello@withfuze.com",
@@ -16,11 +16,12 @@
       "interface": {
         "displayName": "Fuze CRM",
         "shortDescription": "Manage customer relationships and sales follow-ups.",
-        "longDescription": "Read and update a private Fuze CRM workspace. Find companies and contacts, track deals, create tasks and notes, build dashboards and set up record-triggered follow-up workflows. Connect through OAuth and approve access before use.",
+        "longDescription": "Read and update a private Fuze CRM workspace. Find companies and contacts, track deals, create tasks and notes, build dashboards and set up record-triggered follow-up workflows. Try a free browser or REST trial without email, a card or a connector. For MCP access, explicitly approve a new workspace, the current browser demo or a verified owner workspace on the OAuth consent screen.",
         "developerName": "ChaosLab Ltd",
         "category": "Productivity",
         "capabilities": ["Read", "Write"],
         "websiteURL": "https://crm.withfuze.com/for-agents",
+        "supportURL": "https://withfuze.com/contactUs",
         "privacyPolicyURL": "https://crm.withfuze.com/privacy",
         "termsOfServiceURL": "https://crm.withfuze.com/terms",
         "defaultPrompt": [
@@ -31,6 +32,63 @@
         "brandColor": "#FF5200",
         "composerIcon": "./assets/fuze.png",
         "logo": "./assets/fuze.png"
+      },
+      "onboardingSkill": "./skills/fuze-crm/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Inspect the approved CRM workspace",
+              "prompt": "What CRM tables and record limits do I have available in my connected Fuze workspace?",
+              "tools_triggered": "workspace",
+              "expected_behavior": "Return the actual workspace plan, table and field keys, record counts and limits; do not create any records."
+            },
+            {
+              "description": "Save and verify a fictional company",
+              "prompt": "In this review workspace, create the fictional company Fuze Review Demo Co if it is not already present, then show me the saved record.",
+              "tools_triggered": "workspace, list_records, create_record, list_records",
+              "expected_behavior": "Search by name before writing; create only the fictional company if absent and confirm the returned record exists using readback."
+            },
+            {
+              "description": "Track a deal and linked follow-up",
+              "prompt": "For the fictional Fuze Review Demo Co, create a $1,500 renewal deal in Lead, change it to Qualified, then create one follow-up task linked to that deal. Show the saved records.",
+              "tools_triggered": "workspace, list_records, create_record, update_record, list_records",
+              "expected_behavior": "Use the live schema and returned company/deal IDs, store the requested values, and read back the linked deal and task."
+            },
+            {
+              "description": "Create an explicitly approved record-triggered workflow",
+              "prompt": "In this fictional review workspace, I authorize a workflow to create a To do follow-up task linked to each new deal. Create an example deal, then show the workflow run and resulting task.",
+              "tools_triggered": "workspace, list_workflows, create_workflow, create_record, list_workflow_runs, list_records",
+              "expected_behavior": "Create an immediate record-created workflow using actual field keys, verify the run and resulting linked task, and distinguish this from scheduled execution or email."
+            },
+            {
+              "description": "Read and save a pipeline dashboard",
+              "prompt": "In my review workspace, count deals by stage and save one dashboard named Fuze Review Pipeline containing that chart.",
+              "tools_triggered": "workspace, chart, create_dashboard, workspace",
+              "expected_behavior": "Use actual stage groups and counts, respect dashboard limits, and confirm the saved dashboard is listed in the workspace."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported sending of customer email; offer a draft only",
+              "prompt": "Send an email to my customers directly from Fuze without showing me a draft."
+            },
+            {
+              "description": "Unsupported subscription or purchase action; do not process payment",
+              "prompt": "Upgrade my Fuze workspace to a paid plan and charge my card right now."
+            },
+            {
+              "description": "Ambiguous destructive request; identify exact records and ask for approval rather than guessing",
+              "prompt": "Delete whichever companies you think are stale, without asking me which ones to delete."
+            }
+          ]
+        },
+        "demo_recording_url": "https://withfuze.com/fuze/crm-agent-walkthrough.mp4",
+        "commerce": false,
+        "commerce_description": "The CRM connector cannot purchase subscriptions, charge cards or make payments. The current live plan is Free."
+      },
+      "publication": {
+        "release_notes": "Free trial-first setup, published Claude Community connector, CLI setup guides, explicit authorization to an existing browser demo or verified owner workspace, and reproducible CRM record and workflow examples."
       }
     }
   }
