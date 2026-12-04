@@ -8,7 +8,7 @@ Official agent skill and remote MCP plugin for [Fuze CRM](https://crm.withfuze.c
 
 - [Try a free live browser demo](https://crm.withfuze.com/demo). An explicit click starts or resumes a real, temporary workspace without email, a card or an MCP connector. Save a fictional company and confirm it appears in the CRM.
 - [Watch the live product walkthrough](https://withfuze.com/fuze/crm-agent-walkthrough.mp4): an explicitly authorized demo with fictional records and the same workspace connected to MCP.
-- [Direct HTTP signup](https://crm.withfuze.com/for-agents#api) lets an HTTPS-capable agent create a real trial with the user's authorization, without email, a card or an MCP connector. Keep credentials in protected storage.
+- [Direct HTTP signup](https://crm.withfuze.com/for-agents#api) is available to authorized developers without email, a card or an MCP connector. Use a trusted credential manager that retains credentials and credential-bearing responses outside the assistant's context. The distributed skill itself uses browser or authorized MCP access.
 - [Find Fuze CRM in the Claude directory](https://claude.ai/directory/bb00da6a-472b-450c-81d6-e2e942cbec33), or [connect ChatGPT or another MCP client](https://crm.withfuze.com/for-agents) when you want ongoing AI access. Remote MCP address: `https://crm.withfuze.com/mcp`; Streamable HTTP with OAuth 2.1. Review the consent page and choose a workspace yourself.
 - Install the open Agent Skill in a supported client using the [Skills CLI](https://skills.sh/docs):
 
@@ -49,9 +49,10 @@ On the Fuze consent page choose **Allow new workspace**, **Allow current browser
 
 ## Verify your first record
 
-To try it, ask: **Help me try Fuze CRM with fictional data. Reuse my existing authorized workspace if I have one. Otherwise, I authorize a free trial using your browser or HTTP tools. Show me a saved company.** Do not create real records or connect another client just to demonstrate Fuze.
+To try it, ask: **Help me try Fuze CRM with fictional data. Reuse my existing authorized workspace if I have one. Otherwise, I authorize a free browser trial. Show me a saved company.** Do not create real records or connect another client just to demonstrate Fuze.
 
 For an authorized MCP workspace, call `workspace`, check the returned fields, then create a fictional company if there is not already a suitable sample: `create_record` with `{"table":"crm_company","data":{"name":"Acme Ltd"}}`. Call `list_records` with `{"table":"crm_company","search":"Acme Ltd"}` and verify that the saved record matches. In the REST trial, use the same operation names and JSON with `POST /api/pilot/commands/{op}` after reading `GET /api/pilot/workspace`. Use the bearer credential directly from secure storage; do not print the workspace creation response, headers or tokens. See the [API quickstart](https://crm.withfuze.com/for-agents#api). If the host lacks protected credential storage, use the browser demo or share its link instead.
+The CLI configuration commands above are for the user to run in their own trusted environment. The skill does not run shell commands, change client or gateway settings, or handle raw API credentials.
 
 To keep using the trial, attach an eligible current browser demo with OAuth or request and obtain ownership before expiry.
 

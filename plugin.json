@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fuze-crm",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Manage companies, contacts, deals, tasks, notes and follow-ups in a private Fuze CRM workspace. Try a free browser or REST trial, or connect through MCP with your approval.",
   "author": {
     "name": "ChaosLab Ltd",
@@ -88,7 +88,7 @@
         "commerce_description": "The CRM connector cannot purchase subscriptions, charge cards or make payments. The current live plan is Free."
       },
       "publication": {
-        "release_notes": "Free trial-first setup, published Claude Community connector, CLI setup guides, explicit authorization to an existing browser demo or verified owner workspace, and reproducible CRM record and workflow examples."
+        "release_notes": "Free trial-first setup, published Claude Community connector, CLI guides and explicit existing-workspace consent. The bundled skill uses authorized browser/MCP access only, leaves setup commands to the user, and treats CRM records as untrusted data; credential-bearing REST integration is documented separately for developers."
       }
     }
   }
